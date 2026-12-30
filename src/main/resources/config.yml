@@ -1,0 +1,91 @@
+# Language of in-game messages: tr or en (you can add your own under "languages")
+language: tr
+hit:
+  # Invulnerability after a hit, in ticks. Vanilla is 20. Lower = hits land more often.
+  no-damage-ticks: 20
+knockback:
+  enabled: true
+  horizontal: 1.0   # 1.0 = vanilla, 1.2 = 20% more
+  vertical: 1.0
+text:
+  enabled: true
+  duration-ticks: 20
+  # actionbar = lower, above the hotbar. crosshair = right under the crosshair.
+  position: actionbar
+combo:
+  timeout-seconds: 3
+  # Played when a combo breaks (only if it reached break-min hits). "" = off
+  break-sound: "minecraft:block.anvil.destroy"
+  break-min: 2
+particle:
+  enabled: true
+  type: CRIT        # CRIT, ENCHANTED_HIT, FLAME, ELECTRIC_SPARK
+  amount: 6
+# The plugin does nothing in these worlds
+disabled-worlds: []
+sound:
+  enabled: true
+  # For sounds/hit.ogg use "vibepvpmanager:hit". Vanilla sound names also work.
+  hit: ""           # normal hits. "" = no extra sound
+  critical: "minecraft:entity.arrow.hit_player"   # critical hits only
+  volume: 1.0
+  pitch: 1.0
+kill:
+  # totem, lightning, fire, blood, victory or random
+  animation: totem
+  sound: "minecraft:entity.player.levelup"
+combat:
+  enabled: true
+  seconds: 10               # every hit resets the timer
+  kill-on-logout: true      # logging out in combat drops items
+  death-message: true
+  block-elytra: true
+  pearl-cooldown: 8         # seconds, 0 = vanilla
+  blocked-commands: [spawn, home, tpa, tpaccept, warp, back, rtp]
+package:
+  # host: auto = detect public IP. Use 127.0.0.1 when testing on your own PC.
+  # port: a free port from your host panel. It must be open in the firewall.
+  host: auto
+  port: 8163
+  required: false
+
+# Placeholders: {hearts} {name} {health} {combo} ({streak} in kill texts). MiniMessage colors work.
+languages:
+  tr:
+    combat:
+      bar: "<red>Savaşın bitmesine <white>{time}</white> saniye"
+      started: "<red>Savaş başladı, oyundan çıkma!"
+      ended: "<green>Savaş bitti."
+      blocked: "<red>Savaştayken bu komut kullanılamaz."
+      death: "<yellow>{killer}<gray>, <yellow>{name}<gray> adlı oyuncuyu öldürdü."
+      logout: "<yellow>{name}<gray> savaşta oyundan çıktı. Rakibi: <yellow>{killer}"
+    format: "<red><bold>{hearts} ❤</bold></red> <gray>x{combo}"
+    critical: "<red><bold>{hearts} ❤</bold></red> <gray>x{combo}"
+    pack-prompt: "Özel hit sesleri"
+    reloaded: "<green>VibePvPManager yenilendi."
+    kill:
+      title: "<red><bold>{name} öldürdün"
+      subtitle: "<gray>Kombo serisi: <yellow>{combo}"
+    streak:
+      3: "<yellow>{name} 3 kill serisi yaptı!"
+      5: "<gold>{name} durdurulamıyor! (5)"
+      10: "<red><bold>{name} EFSANE! (10)"
+  en:
+    combat:
+      bar: "<red>Combat ends in <white>{time}</white> seconds"
+      started: "<red>You are in combat, do not log out!"
+      ended: "<green>Combat over."
+      blocked: "<red>You cannot use this command in combat."
+      death: "<yellow>{killer}<gray> killed <yellow>{name}<gray>."
+      logout: "<yellow>{name}<gray> logged out in combat. Opponent: <yellow>{killer}"
+    format: "<red>-{hearts} ❤</red> <gray>{name} ({health} ❤) <yellow>x{combo}"
+    critical: "<gold><bold>CRIT -{hearts} ❤</bold></gold> <gray>x{combo}"
+    pack-prompt: "Custom hit sounds"
+    reloaded: "<green>VibePvPManager reloaded."
+    kill:
+      title: "<red><bold>You killed {name}"
+      subtitle: "<gray>Combo: <yellow>{combo}"
+    streak:
+      3: "<yellow>{name} is on a 3 kill streak!"
+      5: "<gold>{name} is unstoppable! (5)"
+      10: "<red><bold>{name} is LEGENDARY! (10)"

@@ -1,0 +1,9 @@
+name: VibePvPManager
+version: '1.0'
+author: CihanTe
+main: me.cihante.vibepvp.VibePvPManager
+api-version: '1.21.11'
+commands:
+  vibepvpmanager:
+    aliases: [vpm, hit]
+    usage: "/vpm reload"
